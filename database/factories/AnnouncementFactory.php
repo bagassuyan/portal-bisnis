@@ -35,6 +35,23 @@ class AnnouncementFactory extends Factory
             'category' => fake()->randomElement(['Inkubator', 'Beasiswa', 'Akademik', 'Pendampingan']),
             'summary' => $this->kalimat(2),
             'published_at' => fake()->dateTimeBetween('-6 months', 'now'),
+            'is_published' => true,
         ];
+    }
+
+    public function published(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => true,
+            'published_at' => $attributes['published_at'] ?? fake()->dateTimeBetween('-6 months', 'now'),
+        ]);
+    }
+
+    public function unpublished(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => false,
+            'published_at' => null,
+        ]);
     }
 }

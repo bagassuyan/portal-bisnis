@@ -2,9 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\Announcement;
+use App\Models\Facility;
+use App\Models\StudyProgram;
+use Database\Seeders\AnnouncementSeeder;
+use Database\Seeders\FacilitySeeder;
+use Database\Seeders\PostSeeder;
 use Database\Seeders\ProductSeeder;
+use Database\Seeders\SiteSettingSeeder;
 use Database\Seeders\StartupSeeder;
 use Database\Seeders\StudyProgramSeeder;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -25,14 +33,26 @@ class PublicPagesTest extends TestCase
     {
         $this->seed([
             StudyProgramSeeder::class,
+            FacilitySeeder::class,
+            SiteSettingSeeder::class,
             StartupSeeder::class,
             ProductSeeder::class,
         ]);
     }
 
-    public function test_beranda_menampilkan_seluruh_modul_publik_dan_menu_mobile(): void
+    private function seedContent(): void
+    {
+        $this->seed([
+            UserSeeder::class,
+            PostSeeder::class,
+            AnnouncementSeeder::class,
+        ]);
+    }
+
+    public function test_beranda_menampilkan_seluruh_modul_publik_dari_database_dan_menu_mobile(): void
     {
         $this->seedStartupCatalog();
+        $this->seedContent();
 
         $response = $this->get('/');
 
@@ -53,19 +73,28 @@ class PublicPagesTest extends TestCase
         $response->assertSee('x-data="{ mobileOpen: false }"', false);
         $response->assertSee('Lihat Produk', false);
 
-        foreach ($this->dummy['study_programs'] as $prodi) {
-            $response->assertSee($prodi['name']);
+        foreach (StudyProgram::pluck('name') as $name) {
+            $response->assertSee($name);
         }
-        foreach ($this->dummy['facilities'] as $facility) {
-            $response->assertSee($facility['name']);
+        foreach (Facility::pluck('name') as $name) {
+            $response->assertSee($name);
         }
-        foreach ($this->dummy['announcements'] as $announcement) {
-            $response->assertSee($announcement['title']);
+        foreach (Announcement::pluck('title') as $title) {
+            $response->assertSee($title);
         }
+
+        $response->assertSee('>8<', false);
+        $response->assertSee('>3<', false);
+        $response->assertSee('>6<', false);
+        $response->assertDontSee('Rp 6,4 M', false);
+        $response->assertDontSee('1.840', false);
+        $response->assertDontSee('Aktif di 6 sektor industri', false);
     }
 
     public function test_daftar_berita_terpaginasi_enam_item_dan_query_string_terjaga(): void
     {
+        $this->seedContent();
+
         $response = $this->get('/berita');
 
         $response->assertOk();
@@ -85,6 +114,8 @@ class PublicPagesTest extends TestCase
 
     public function test_filter_berita_dan_validasi_parameter(): void
     {
+        $this->seedContent();
+
         $response = $this->get('/berita?kategori=Inkubator');
 
         $response->assertOk();
@@ -119,13 +150,15 @@ class PublicPagesTest extends TestCase
 
     public function test_detail_berita_terbuka_dan_slug_tidak_dikenal_404(): void
     {
+        $this->seedContent();
+
         $post = $this->dummy['posts'][0];
 
         $response = $this->get('/berita/'.$post['slug']);
 
         $response->assertOk();
         $response->assertSee($post['title']);
-        $response->assertSee('Poin Utama', false);
+        $response->assertSee('isi-berita', false);
         $response->assertSee('Berita Terkait', false);
         foreach ($post['content'] as $paragraph) {
             $response->assertSee(e($paragraph), false);
@@ -226,7 +259,7 @@ class PublicPagesTest extends TestCase
             array_column($this->dummy['posts'], 'image'),
             array_column($this->dummy['startups'], 'logo'),
             array_column($this->dummy['products'], 'image'),
-            [$this->dummy['sambutan']['image'], 'images/hero-kampus.svg', 'images/favicon.svg']
+            ['images/sambutan-ketua.svg', 'images/hero-kampus.svg', 'images/favicon.svg']
         );
 
         foreach ($images as $image) {
@@ -257,7 +290,9 @@ class PublicPagesTest extends TestCase
             ->assertSee('Paket Kasir Koperasi NusaPay', false)
             ->assertSee('NusaPay Agritech', false);
 
-        $this->get('/berita')->assertOk();
+        $this->seedContent();
+        $this->get('/berita')->assertOk()->assertSee('STBN Gelar Demo Day Batch IV', false);
         $this->get('/berita/'.$this->dummy['posts'][0]['slug'])->assertOk();
+        $this->get('/pengumuman')->assertOk()->assertSee('Pendaftaran Inkubator Batch VI', false);
     }
 }

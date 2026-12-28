@@ -26,7 +26,7 @@ class DashboardController extends Controller
                 ['label' => 'Program Studi', 'count' => StudyProgram::count(), 'route' => route('admin.study-programs.index')],
                 ['label' => 'Fasilitas', 'count' => Facility::count(), 'route' => route('admin.facilities.index')],
                 ['label' => 'Pengaturan Situs', 'count' => SiteSetting::count(), 'route' => route('admin.settings.index')],
-                ['label' => 'Pengguna', 'count' => User::count(), 'route' => null],
+                ['label' => 'Pengguna', 'count' => User::count(), 'route' => route('admin.users.index')],
             ],
             'latestPosts' => Post::query()
                 ->with('author')

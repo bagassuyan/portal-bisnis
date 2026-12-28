@@ -43,7 +43,7 @@ class AnnouncementSeeder extends Seeder
         foreach ($announcements as $announcement) {
             Announcement::updateOrCreate(
                 ['slug' => Str::slug($announcement['title'])],
-                [...$announcement, 'user_id' => $editorId]
+                [...$announcement, 'user_id' => $editorId, 'is_published' => true]
             );
         }
     }

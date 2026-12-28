@@ -1,14 +1,22 @@
+@php
+    use App\Support\SiteContent;
+
+    $siteName = SiteContent::get($siteSettings, 'site_name');
+    $siteTagline = SiteContent::get($siteSettings, 'site_tagline');
+    $footerNote = SiteContent::get($siteSettings, 'footer_note');
+@endphp
+
 @props([
     'title' => null,
-    'metaDescription' => 'Portal resmi Sekolah Tinggi Bisnis Nusantara — pendidikan bisnis modern, inkubator bisnis mahasiswa, berita kampus, dan direktori produk startup.',
+    'metaDescription' => null,
 ])
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ? $title.' — ' : '' }}Sekolah Tinggi Bisnis Nusantara</title>
-    <meta name="description" content="{{ $metaDescription }}">
+    <title>{{ $title ? $title.' — ' : '' }}{{ $siteName }}</title>
+    <meta name="description" content="{{ $metaDescription ?? $footerNote }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +31,13 @@
         Lewati ke konten utama
     </a>
     <div class="min-h-screen flex flex-col">
-        <x-site-header />
+        <x-site-header :settings="$siteSettings" :site-name="$siteName" :site-tagline="$siteTagline" />
 
         <main id="konten-utama" class="flex-1">
             {{ $slot }}
         </main>
 
-        <x-site-footer />
+        <x-site-footer :settings="$siteSettings" :site-name="$siteName" />
     </div>
 </body>
 </html>

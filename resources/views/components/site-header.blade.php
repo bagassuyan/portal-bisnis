@@ -1,7 +1,14 @@
+@props([
+    'settings' => null,
+    'siteName' => 'Sekolah Tinggi Bisnis Nusantara',
+    'siteTagline' => 'Portal Akademik & Inkubator Startup',
+])
+
 @php
     $navItems = [
         ['label' => 'Beranda', 'url' => route('beranda'), 'active' => request()->routeIs('beranda')],
         ['label' => 'Berita', 'url' => route('berita.index'), 'active' => request()->routeIs('berita.*')],
+        ['label' => 'Pengumuman', 'url' => route('pengumuman.index'), 'active' => request()->routeIs('pengumuman.*')],
         ['label' => 'Daftar Startup', 'url' => route('startup.index'), 'active' => request()->routeIs('startup.*')],
         ['label' => 'Produk', 'url' => route('produk.index'), 'active' => request()->routeIs('produk.*')],
     ];
@@ -12,8 +19,8 @@
         <a href="{{ route('beranda') }}" class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emas rounded-DEFAULT">
             <div class="w-10 h-10 shrink-0 rounded-DEFAULT bg-emas text-light-primary flex items-center justify-center font-headline text-title-lg" aria-hidden="true">S</div>
             <div class="flex flex-col min-w-0">
-                <span class="font-headline text-[13px] sm:text-title-md text-on-biru-tua leading-tight">Sekolah Tinggi Bisnis Nusantara</span>
-                <span class="font-body text-[10px] sm:text-body-sm text-light-on-primary-container leading-tight mt-0.5">Portal Akademik &amp; Inkubator Startup</span>
+                <span class="font-headline text-[13px] sm:text-title-md text-on-biru-tua leading-tight">{{ $siteName }}</span>
+                <span class="font-body text-[10px] sm:text-body-sm text-light-on-primary-container leading-tight mt-0.5">{{ $siteTagline }}</span>
             </div>
         </a>
 

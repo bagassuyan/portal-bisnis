@@ -78,7 +78,35 @@ class PostSeeder extends Seeder
         foreach ($posts as $post) {
             Post::updateOrCreate(
                 ['slug' => $post['slug']],
-                [...$post, 'user_id' => $editorId]
+                [...$post, 'user_id' => $editorId, 'is_published' => true]
+            );
+        }
+
+        $existingSlugs = array_column($posts, 'slug');
+
+        foreach (config('dummy.posts', []) as $dummyPost) {
+            if (in_array($dummyPost['slug'], $existingSlugs, true)) {
+                Post::query()->where('slug', $dummyPost['slug'])->update([
+                    'content' => implode("\n\n", $dummyPost['content']),
+                    'is_published' => true,
+                ]);
+
+                continue;
+            }
+
+            Post::updateOrCreate(
+                ['slug' => $dummyPost['slug']],
+                [
+                    'user_id' => $editorId,
+                    'title' => $dummyPost['title'],
+                    'category' => $dummyPost['category'],
+                    'excerpt' => $dummyPost['excerpt'],
+                    'content' => implode("\n\n", $dummyPost['content']),
+                    'image' => $dummyPost['image'],
+                    'image_alt' => $dummyPost['image_alt'] ?? null,
+                    'published_at' => $dummyPost['published_at'],
+                    'is_published' => true,
+                ]
             );
         }
     }

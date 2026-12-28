@@ -40,6 +40,23 @@ class PostFactory extends Factory
             'image' => 'images/berita-demo-day.svg',
             'image_alt' => 'Ilustrasi kegiatan Sekolah Tinggi Bisnis Nusantara',
             'published_at' => fake()->dateTimeBetween('-1 year', 'now'),
+            'is_published' => true,
         ];
+    }
+
+    public function published(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => true,
+            'published_at' => $attributes['published_at'] ?? fake()->dateTimeBetween('-1 year', 'now'),
+        ]);
+    }
+
+    public function unpublished(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => false,
+            'published_at' => null,
+        ]);
     }
 }

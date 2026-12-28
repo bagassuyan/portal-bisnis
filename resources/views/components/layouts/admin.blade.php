@@ -13,6 +13,7 @@
         ['label' => 'Program Studi', 'route' => 'admin.study-programs.index', 'icon' => 'school', 'adminOnly' => true],
         ['label' => 'Fasilitas', 'route' => 'admin.facilities.index', 'icon' => 'apartment', 'adminOnly' => true],
         ['label' => 'Pengaturan Situs', 'route' => 'admin.settings.index', 'icon' => 'settings', 'adminOnly' => true],
+        ['label' => 'Pengguna', 'route' => 'admin.users.index', 'icon' => 'group', 'adminOnly' => true],
     ];
 
     $user = auth()->user();

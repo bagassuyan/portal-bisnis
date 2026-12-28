@@ -1,9 +1,22 @@
+@php
+    use App\Support\SiteContent;
+
+    $siteAddress = SiteContent::get($settings, 'site_address');
+    $siteEmail = SiteContent::get($settings, 'site_email');
+    $sitePhone = SiteContent::get($settings, 'site_phone');
+@endphp
+
+@props([
+    'settings' => null,
+    'siteName' => 'Sekolah Tinggi Bisnis Nusantara',
+])
+
 <footer class="bg-biru-tua text-on-biru-tua border-t border-emas">
     <div class="max-w-[1248px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
         <div class="sm:col-span-2 lg:col-span-5 flex flex-col gap-gutter-sm">
-            <span class="font-headline text-title-lg text-emas">Sekolah Tinggi Bisnis Nusantara</span>
+            <span class="font-headline text-title-lg text-emas">{{ $siteName }}</span>
             <p class="font-body text-body-md text-light-on-primary-container max-w-prose text-pretty">
-                Jl. Jenderal Sudirman Kav. 45, Jakarta Selatan 12930. Pusat pendidikan manajemen, kewirausahaan, dan inkubasi bisnis terkemuka.
+                {{ $siteAddress }}
             </p>
         </div>
         <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
@@ -16,14 +29,14 @@
         <div class="sm:col-span-2 lg:col-span-4 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-lg text-emas">Kontak Inkubator</span>
             <p class="font-body text-body-md text-light-on-primary-container">
-                Email: <a href="mailto:inkubator@stbn.ac.id" class="hover:text-emas transition-colors duration-state-change">inkubator@stbn.ac.id</a>
+                Email: <a href="mailto:{{ $siteEmail }}" class="hover:text-emas transition-colors duration-state-change">{{ $siteEmail }}</a>
             </p>
-            <p class="font-mono text-mono-md text-light-on-primary-container tabular-nums">(021) 5790-4412</p>
+            <p class="font-mono text-mono-md text-light-on-primary-container tabular-nums">{{ $sitePhone }}</p>
         </div>
     </div>
     <div class="border-t border-light-primary-container">
         <div class="max-w-[1248px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
-            <span>&copy; {{ date('Y') }} Sekolah Tinggi Bisnis Nusantara. Hak cipta dilindungi.</span>
+            <span>&copy; {{ date('Y') }} {{ $siteName }}. Hak cipta dilindungi.</span>
             <span>Inkubator Bisnis Mahasiswa &amp; Produk</span>
         </div>
     </div>

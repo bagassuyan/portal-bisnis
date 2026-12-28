@@ -5,10 +5,10 @@
             <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
                 <x-badge variant="status">Akreditasi Unggul &bull; Penerimaan Mahasiswa 2026</x-badge>
                 <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-biru-tua text-balance">
-                    Pendidikan Bisnis Modern &amp; Inkubator Startup Mahasiswa
+                    {{ $site['hero_title'] }}
                 </h1>
                 <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-                    Program Sarjana dan Magister STBN memadukan kurikulum bisnis praktis, bimbingan mentor industri, dan akses pendanaan awal agar mahasiswa mampu meluncurkan produk digital siap pasar.
+                    {{ $site['hero_subtitle'] }}
                 </p>
                 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-sm">
                     <x-button :href="route('startup.index')" variant="primary" size="md" class="w-full sm:w-auto">
@@ -64,9 +64,11 @@
                     <blockquote class="font-headline text-title-lg text-biru-tua italic">
                         &ldquo;{{ $sambutan['quote'] }}&rdquo;
                     </blockquote>
-                    <p class="font-body text-body-sm text-light-on-surface-variant">
-                        {{ $sambutan['paragraphs'][0] }}
-                    </p>
+                    @if (filled($sambutan['paragraphs']))
+                        <p class="font-body text-body-sm text-light-on-surface-variant">
+                            {{ $sambutan['paragraphs'][0] }}
+                        </p>
+                    @endif
                     <div class="pt-gutter-xs border-t border-light-outline-variant">
                         <p class="font-title text-title-md text-biru-tua">{{ $sambutan['name'] }}</p>
                         <p class="font-body text-body-sm text-light-on-surface-variant">{{ $sambutan['role'] }}</p>
@@ -111,26 +113,39 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-                @foreach ($studyPrograms as $program)
+                @forelse ($studyPrograms as $program)
                     <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md hover:border-emas transition-colors duration-state-change">
                         <div class="flex items-center justify-between gap-gutter-sm">
                             <div class="w-12 h-12 rounded-DEFAULT bg-biru-tua text-emas flex items-center justify-center shrink-0">
-                                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $program['icon'] }}</span>
+                                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $program->icon ?: 'school' }}</span>
                             </div>
-                            <span class="font-mono text-body-sm text-light-on-surface-variant">{{ $program['duration'] }}</span>
+                            @if ($program->duration)
+                                <span class="font-mono text-body-sm text-light-on-surface-variant">{{ $program->duration }}</span>
+                            @endif
                         </div>
                         <div class="flex flex-col gap-gutter-xs">
-                            <p class="font-label text-label-md text-light-secondary">{{ $program['degree'] }}</p>
-                            <h3 class="font-headline text-headline-sm text-biru-tua">{{ $program['name'] }}</h3>
+                            @if ($program->degree)
+                                <p class="font-label text-label-md text-light-secondary">{{ $program->degree }}</p>
+                            @endif
+                            <h3 class="font-headline text-headline-sm text-biru-tua">{{ $program->name }}</h3>
                         </div>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $program['description'] }}</p>
-                        <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-xs">
-                            @foreach ($program['focus'] as $focus)
-                                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-biru-tua font-label text-label-sm">{{ $focus }}</span>
-                            @endforeach
-                        </div>
+                        @if ($program->description)
+                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $program->description }}</p>
+                        @endif
+                        @if ($program->degree || $program->duration)
+                            <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-xs">
+                                @if ($program->degree)
+                                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-biru-tua font-label text-label-sm">{{ $program->degree }}</span>
+                                @endif
+                                @if ($program->duration)
+                                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-biru-tua font-label text-label-sm">{{ $program->duration }}</span>
+                                @endif
+                            </div>
+                        @endif
                     </article>
-                @endforeach
+                @empty
+                    <p class="font-body text-body-md text-light-on-surface-variant">Belum ada program studi yang ditampilkan.</p>
+                @endforelse
             </div>
         </div>
     </section>
@@ -144,17 +159,19 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            @foreach ($facilities as $facility)
+            @forelse ($facilities as $facility)
                 <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex items-start gap-gutter-md hover:border-emas transition-colors duration-state-change">
                     <div class="w-12 h-12 rounded-DEFAULT bg-emas-muda text-on-emas-muda border border-emas/40 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $facility['icon'] }}</span>
+                        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $facility->icon ?: 'apartment' }}</span>
                     </div>
                     <div class="flex flex-col gap-gutter-xs">
-                        <h3 class="font-title text-title-lg text-biru-tua">{{ $facility['name'] }}</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $facility['description'] }}</p>
+                        <h3 class="font-title text-title-lg text-biru-tua">{{ $facility->name }}</h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $facility->description }}</p>
                     </div>
                 </article>
-            @endforeach
+            @empty
+                <p class="font-body text-body-md text-light-on-surface-variant">Belum ada fasilitas yang ditampilkan.</p>
+            @endforelse
         </div>
     </section>
 
@@ -172,11 +189,15 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                @foreach ($posts as $post)
-                    <x-news-card :post="$post" />
-                @endforeach
-            </div>
+            @if ($posts->count() > 0)
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                    @foreach ($posts as $post)
+                        <x-news-card :post="$post" />
+                    @endforeach
+                </div>
+            @else
+                <p class="font-body text-body-md text-light-on-surface-variant">Belum ada berita yang diterbitkan.</p>
+            @endif
         </div>
     </section>
 
@@ -186,30 +207,48 @@
             <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">Informasi Resmi</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-biru-tua">Pengumuman Kampus</h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Informasi penting seputar penerimaan mahasiswa baru, seleksi inkubator, beasiswa, dan agenda akademik resmi.</p>
-            <div class="rounded-md bg-emas-muda border border-emas/40 p-gutter-md flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[22px] text-on-emas-muda shrink-0" aria-hidden="true">campaign</span>
-                <p class="font-body text-body-sm text-on-emas-muda">Pastikan Anda memeriksa jadwal pendaftaran Inkubator Batch VI sebelum batas akhir pengumpulan proposal.</p>
-            </div>
+            <a href="{{ route('pengumuman.index') }}" class="self-start inline-flex items-center gap-gutter-xs font-label text-label-lg text-biru-tua hover:text-light-secondary transition-colors duration-state-change py-gutter-xs">
+                <span>Lihat Semua Pengumuman</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            @if ($announcements->isNotEmpty())
+                <div class="rounded-md bg-emas-muda border border-emas/40 p-gutter-md flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[22px] text-on-emas-muda shrink-0" aria-hidden="true">campaign</span>
+                    <p class="font-body text-body-sm text-on-emas-muda">
+                        <a href="{{ route('pengumuman.show', $announcements->first()->slug) }}" class="hover:underline">{{ $announcements->first()->summary }}</a>
+                    </p>
+                </div>
+            @endif
         </div>
 
         <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-            @foreach ($announcements as $announcement)
+            @forelse ($announcements as $announcement)
                 <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row items-start gap-gutter-md hover:border-emas transition-colors duration-state-change">
-                    @php $date = \Carbon\Carbon::parse($announcement['published_at']); @endphp
+                    @php $date = $announcement->published_at; @endphp
                     <div class="w-16 h-16 rounded-DEFAULT bg-emas-muda text-on-emas-muda flex flex-col items-center justify-center shrink-0">
-                        <span class="font-headline text-title-lg leading-none tabular-nums">{{ $date->format('d') }}</span>
-                        <span class="font-label text-label-sm mt-1">{{ $date->locale('id')->translatedFormat('M') }}</span>
+                        @if ($date)
+                            <span class="font-headline text-title-lg leading-none tabular-nums">{{ $date->format('d') }}</span>
+                            <span class="font-label text-label-sm mt-1">{{ $date->locale('id')->translatedFormat('M') }}</span>
+                        @else
+                            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">campaign</span>
+                        @endif
                     </div>
                     <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
                         <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-                            <span class="font-label text-label-sm text-light-secondary">{{ $announcement['category'] }}</span>
-                            <time datetime="{{ $announcement['published_at'] }}" class="font-mono text-body-sm text-light-on-surface-variant">{{ $date->locale('id')->translatedFormat('d F Y') }}</time>
+                            <span class="font-label text-label-sm text-light-secondary">{{ $announcement->category }}</span>
+                            @if ($date)
+                                <time datetime="{{ $date->toIso8601String() }}" class="font-mono text-body-sm text-light-on-surface-variant">{{ $date->locale('id')->translatedFormat('d F Y') }}</time>
+                            @endif
                         </div>
-                        <h3 class="font-title text-title-lg text-biru-tua">{{ $announcement['title'] }}</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $announcement['summary'] }}</p>
+                        <h3 class="font-title text-title-lg text-biru-tua">
+                            <a href="{{ route('pengumuman.show', $announcement->slug) }}" class="hover:text-light-secondary transition-colors duration-state-change">{{ $announcement->title }}</a>
+                        </h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $announcement->summary }}</p>
                     </div>
                 </article>
-            @endforeach
+            @empty
+                <p class="font-body text-body-md text-light-on-surface-variant">Belum ada pengumuman yang diterbitkan.</p>
+            @endforelse
         </div>
     </section>
 

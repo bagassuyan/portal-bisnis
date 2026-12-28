@@ -113,9 +113,17 @@ class AuthenticationTest extends TestCase
             '/admin/program-studi',
             '/admin/fasilitas',
             '/admin/pengaturan',
+            '/admin/pengguna',
         ] as $url) {
             $this->get($url)->assertForbidden();
         }
+    }
+
+    public function test_editor_mendapat_403_di_admin_pengguna(): void
+    {
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
+
+        $this->actingAs($editor)->get('/admin/pengguna')->assertForbidden();
     }
 
     public function test_admin_dapat_mengakses_semua_modul_dengan_paginasi_dan_validasi_server(): void
@@ -134,6 +142,7 @@ class AuthenticationTest extends TestCase
             '/admin/program-studi',
             '/admin/fasilitas',
             '/admin/pengaturan',
+            '/admin/pengguna',
         ] as $url) {
             $this->get($url)->assertOk();
         }
