@@ -26,8 +26,18 @@
             @endforeach
         </nav>
 
-        <div class="hidden lg:flex items-center shrink-0">
-            <x-button href="#login" variant="primary" size="md">Masuk Portal</x-button>
+        <div class="hidden lg:flex items-center shrink-0 gap-gutter-sm">
+            @auth
+                <x-button href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('admin.posts.index') }}" variant="primary" size="md">Buka Panel</x-button>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-DEFAULT border border-light-on-primary-container font-label text-label-lg text-on-biru-tua hover:bg-light-primary transition-colors duration-state-change">
+                        Keluar
+                    </button>
+                </form>
+            @else
+                <x-button href="{{ route('login') }}" variant="primary" size="md">Masuk Portal</x-button>
+            @endauth
         </div>
 
         <button type="button"
@@ -61,8 +71,18 @@
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
                 </a>
             @endforeach
-            <div class="pt-gutter-sm mt-gutter-xs border-t border-light-primary-container">
-                <x-button href="#login" variant="primary" size="md" class="w-full">Masuk Portal</x-button>
+            <div class="pt-gutter-sm mt-gutter-xs border-t border-light-primary-container flex flex-col gap-gutter-sm">
+                @auth
+                    <x-button href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('admin.posts.index') }}" variant="primary" size="md" class="w-full">Buka Panel</x-button>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-DEFAULT border border-light-on-primary-container font-label text-label-lg text-on-biru-tua hover:bg-light-primary transition-colors duration-state-change">
+                            Keluar
+                        </button>
+                    </form>
+                @else
+                    <x-button href="{{ route('login') }}" variant="primary" size="md" class="w-full">Masuk Portal</x-button>
+                @endauth
             </div>
         </nav>
     </div>

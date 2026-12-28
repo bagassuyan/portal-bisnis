@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
@@ -223,3 +227,40 @@ Route::get('/startup/{slug}', function (string $slug) {
         'otherStartups' => $otherStartups,
     ]);
 })->name('startup.show');
+
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [LoginController::class, 'show'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])
+        ->middleware('throttle:5,2')
+        ->name('login.attempt');
+});
+
+Route::middleware('auth')->post('/logout', [LogoutController::class, 'store'])->name('logout');
+
+Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/berita', [ModuleController::class, 'index'])
+        ->defaults('module', 'berita')
+        ->name('posts.index');
+    Route::get('/pengumuman', [ModuleController::class, 'index'])
+        ->defaults('module', 'pengumuman')
+        ->name('announcements.index');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/startup', [ModuleController::class, 'index'])
+        ->defaults('module', 'startup')
+        ->name('startups.index');
+    Route::get('/produk', [ModuleController::class, 'index'])
+        ->defaults('module', 'produk')
+        ->name('products.index');
+    Route::get('/program-studi', [ModuleController::class, 'index'])
+        ->defaults('module', 'program-studi')
+        ->name('study-programs.index');
+    Route::get('/fasilitas', [ModuleController::class, 'index'])
+        ->defaults('module', 'fasilitas')
+        ->name('facilities.index');
+    Route::get('/pengaturan', [ModuleController::class, 'index'])
+        ->defaults('module', 'pengaturan')
+        ->name('settings.index');
+});
