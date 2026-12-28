@@ -1,0 +1,244 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class PublicPagesTest extends TestCase
+{
+    private array $dummy;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->dummy = config('dummy');
+    }
+
+    public function test_beranda_menampilkan_seluruh_modul_publik_dan_menu_mobile(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('Pendidikan Bisnis Modern', false);
+        $response->assertSee('Inkubator Startup Mahasiswa', false);
+        $response->assertSee('Sambutan, Visi, dan Misi', false);
+        $response->assertSee('Sambutan Ketua', false);
+        $response->assertSee('Visi Kami', false);
+        $response->assertSee('Misi Utama', false);
+        $response->assertSee('Program Studi Unggulan', false);
+        $response->assertSee('Fasilitas Penunjang Bisnis', false);
+        $response->assertSee('Berita &amp; Agenda Kampus', false);
+        $response->assertSee('Pengumuman Kampus', false);
+        $response->assertSee('Startup Binaan Unggulan', false);
+        $response->assertSee('Produk Unggulan Binaan', false);
+        $response->assertSee('id="menu-mobile"', false);
+        $response->assertSee('x-data="{ mobileOpen: false }"', false);
+        $response->assertSee('Lihat Produk', false);
+
+        foreach ($this->dummy['study_programs'] as $prodi) {
+            $response->assertSee($prodi['name']);
+        }
+        foreach ($this->dummy['facilities'] as $facility) {
+            $response->assertSee($facility['name']);
+        }
+        foreach ($this->dummy['announcements'] as $announcement) {
+            $response->assertSee($announcement['title']);
+        }
+    }
+
+    public function test_daftar_berita_terpaginasi_enam_item_dan_query_string_terjaga(): void
+    {
+        $response = $this->get('/berita');
+
+        $response->assertOk();
+        $response->assertSee('Menampilkan <span class="font-semibold text-biru-tua">1&ndash;6</span> dari <span class="font-semibold text-biru-tua">9</span>', false);
+        $response->assertSee('page=2', false);
+
+        $pageTwo = $this->get('/berita?page=2');
+        $pageTwo->assertOk();
+        $pageTwo->assertSee('Menampilkan <span class="font-semibold text-biru-tua">7&ndash;9</span> dari <span class="font-semibold text-biru-tua">9</span>', false);
+
+        $filtered = $this->get('/berita?kategori=Inkubator');
+        $filtered->assertOk();
+        $filtered->assertSee('kategori=Inkubator', false);
+
+        $this->get('/berita?page=0')->assertSessionHasErrors('page');
+    }
+
+    public function test_filter_berita_dan_validasi_parameter(): void
+    {
+        $response = $this->get('/berita?kategori=Inkubator');
+
+        $response->assertOk();
+        foreach ($this->dummy['posts'] as $post) {
+            if ($post['category'] === 'Inkubator') {
+                $response->assertSee($post['title']);
+            } else {
+                $response->assertDontSee($post['title']);
+            }
+        }
+
+        $search = $this->get('/berita?q=Demo+Day');
+        $search->assertOk();
+        $search->assertSee('STBN Gelar Demo Day Batch IV', false);
+        $search->assertSee('kata kunci', false);
+
+        $empty = $this->get('/berita?q=Zxqwerty+Tidak+Ada');
+        $empty->assertOk();
+        $empty->assertSee('Berita tidak ditemukan', false);
+
+        $this->get('/berita?kategori=TidakAda')
+            ->assertRedirect(route('berita.index'))
+            ->assertSessionHasErrors('kategori');
+
+        $this->followingRedirects()
+            ->get('/berita?kategori=TidakAda')
+            ->assertOk()
+            ->assertSee('Kategori berita yang dipilih tidak valid.', false);
+
+        $this->get('/berita?'.http_build_query(['q' => str_repeat('a', 101)]))->assertSessionHasErrors('q');
+    }
+
+    public function test_detail_berita_terbuka_dan_slug_tidak_dikenal_404(): void
+    {
+        $post = $this->dummy['posts'][0];
+
+        $response = $this->get('/berita/'.$post['slug']);
+
+        $response->assertOk();
+        $response->assertSee($post['title']);
+        $response->assertSee('Poin Utama', false);
+        $response->assertSee('Berita Terkait', false);
+        foreach ($post['content'] as $paragraph) {
+            $response->assertSee(e($paragraph), false);
+        }
+
+        $this->get('/berita/slug-berita-yang-tidak-ada')->assertNotFound();
+    }
+
+    public function test_daftar_startup_revisi_dua_paginasi_dan_filter_tahap(): void
+    {
+        $response = $this->get('/startup');
+
+        $response->assertOk();
+        $response->assertSee('Menampilkan <span class="font-semibold text-biru-tua">1&ndash;6</span> dari <span class="font-semibold text-biru-tua">8</span>', false);
+        $response->assertSee('Lihat Produk', false);
+        $response->assertSee('Pra-Inkubasi', false);
+
+        foreach ($this->dummy['startups'] as $startup) {
+            if (! $startup['is_published']) {
+                $response->assertDontSee($startup['slug']);
+            }
+        }
+
+        $this->get('/startup?page=2')->assertOk();
+
+        $inkubasi = $this->get('/startup?tahap='.urlencode('Siap Ekspor'));
+        $inkubasi->assertOk();
+        foreach ($this->dummy['startups'] as $startup) {
+            if (! $startup['is_published']) {
+                continue;
+            }
+            if ($startup['stage'] === 'Siap Ekspor') {
+                $inkubasi->assertSee($startup['name']);
+            } else {
+                $inkubasi->assertDontSee($startup['name']);
+            }
+        }
+
+        $produkSearch = $this->get('/startup?q='.urlencode('Paket Kasir Koperasi NusaPay'));
+        $produkSearch->assertOk();
+        $produkSearch->assertSee('NusaPay Agritech', false);
+
+        $this->get('/startup?tahap=TahapNgawur')
+            ->assertRedirect(route('startup.index'))
+            ->assertSessionHasErrors('tahap');
+
+        $this->followingRedirects()
+            ->get('/startup?tahap=TahapNgawur')
+            ->assertOk()
+            ->assertSee('Tahap inkubasi yang dipilih tidak valid.', false);
+
+        $this->get('/startup?'.http_build_query(['q' => str_repeat('b', 101)]))->assertSessionHasErrors('q');
+    }
+
+    public function test_detail_startup_menampilkan_produknya_sendiri_dan_filter_unpublished(): void
+    {
+        $startup = $this->dummy['startups'][0];
+
+        $response = $this->get('/startup/'.$startup['slug']);
+
+        $response->assertOk();
+        $response->assertSee($startup['name']);
+        $response->assertSee('id="produk"', false);
+        $response->assertSee($startup['stage'], false);
+
+        $expectedNames = array_values(array_map(
+            fn (array $product) => e($product['name']),
+            array_filter($this->dummy['products'], fn (array $product) => $product['startup_id'] === $startup['id'])
+        ));
+        $this->assertCount(2, $expectedNames);
+
+        $otherProductNames = array_values(array_map(
+            fn (array $product) => $product['name'],
+            array_filter($this->dummy['products'], fn (array $product) => $product['startup_id'] !== $startup['id'])
+        ));
+
+        $response->assertSeeInOrder(array_merge(['id="produk"'], $expectedNames), false);
+        foreach ($otherProductNames as $otherName) {
+            $response->assertDontSee($otherName);
+        }
+
+        $this->get('/startup/proyek-internal-terbatas')->assertNotFound();
+        $this->get('/startup/startup-tidak-terdaftar')->assertNotFound();
+    }
+
+    public function test_slug_unik_dan_seluruh_gambar_dummy_adalah_svg_lokal_yang_valid(): void
+    {
+        foreach (['posts', 'startups', 'products'] as $key) {
+            $slugs = array_column($this->dummy[$key], 'slug');
+            $this->assertCount(count($slugs), array_unique($slugs), "Slug {$key} harus unik.");
+        }
+
+        $images = array_merge(
+            array_column($this->dummy['posts'], 'image'),
+            array_column($this->dummy['startups'], 'logo'),
+            array_column($this->dummy['products'], 'image'),
+            [$this->dummy['sambutan']['image'], 'images/hero-kampus.svg', 'images/favicon.svg']
+        );
+
+        foreach ($images as $image) {
+            $this->assertStringNotContainsString('http', $image);
+            $path = public_path($image);
+            $this->assertFileExists($path, "File {$image} harus ada di public/.");
+
+            libxml_use_internal_errors(true);
+            $xml = simplexml_load_string((string) file_get_contents($path));
+            $this->assertNotFalse($xml, "SVG {$image} harus valid.");
+        }
+    }
+
+    public function test_halaman_publik_tidak_menjalankan_query_database(): void
+    {
+        $queries = [];
+        DB::listen(function ($query) use (&$queries): void {
+            $queries[] = $query->sql;
+        });
+
+        $urls = [
+            '/',
+            '/berita',
+            '/berita/'.$this->dummy['posts'][0]['slug'],
+            '/startup',
+            '/startup/'.$this->dummy['startups'][0]['slug'],
+        ];
+
+        foreach ($urls as $url) {
+            $this->get($url)->assertOk();
+        }
+
+        $this->assertSame([], $queries, 'Halaman publik dengan data dummy tidak boleh mengakses database.');
+    }
+}

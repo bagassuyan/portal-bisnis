@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+
+<defs>
+  <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#EFF4FF"/>
+    <stop offset="100%" stop-color="#DCFCE7"/>
+  </linearGradient>
+</defs>
+<rect width="640" height="420" fill="url(#pbg)"/>
+<circle cx="540" cy="70" r="100" fill="#FFFFFF" opacity="0.25"/>
+<circle cx="90" cy="350" r="80" fill="#0F2342" opacity="0.06"/>
+
+<rect x="220" y="65" width="200" height="300" rx="24" fill="#0F2342"/>
+<rect x="232" y="88" width="176" height="254" rx="12" fill="#FFFFFF"/>
+<circle cx="320" cy="175" r="48" fill="#DCFCE7"/>
+<rect x="311" y="150" width="18" height="50" rx="4" fill="#166534"/>
+<rect x="295" y="166" width="50" height="18" rx="4" fill="#166534"/>
+<rect x="252" y="245" width="136" height="18" rx="6" fill="#E5EEFF"/>
+<rect x="252" y="278" width="136" height="40" rx="20" fill="#166534"/>
+<text x="320" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">Cek Stok</text>
+
+<ellipse cx="320" cy="362" rx="170" ry="16" fill="#0F2342" opacity="0.12"/>
+
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+
+
+
+  <defs>
+    <linearGradient id="bgBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF4FF"/>
+      <stop offset="100%" stop-color="#DCE9FF"/>
+    </linearGradient>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBF3"/>
+      <stop offset="100%" stop-color="#FFEFD7"/>
+    </linearGradient>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5EEFF"/>
+      <stop offset="100%" stop-color="#F8F9FF"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5B44B"/>
+      <stop offset="100%" stop-color="#C9972C"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#183763"/>
+      <stop offset="100%" stop-color="#0F2342"/>
+    </linearGradient>
+  </defs>
+<rect width="800" height="500" fill="url(#bgWarm)"/>
+<circle cx="680" cy="90" r="110" fill="#C9972C" opacity="0.12"/>
+<circle cx="110" cy="420" r="90" fill="#0F2342" opacity="0.06"/>
+<!-- Textile backdrop with batik pattern -->
+<rect x="60" y="55" width="340" height="360" rx="12" fill="#0F2342"/>
+
+<g transform="translate(85,80)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(165,80)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(245,80)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(325,80)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+
+<g transform="translate(85,160)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(165,160)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(245,160)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(325,160)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+
+<g transform="translate(85,240)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(165,240)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(245,240)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(325,240)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+
+<g transform="translate(85,320)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(165,320)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(245,320)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<g transform="translate(325,320)" stroke="#C9972C" stroke-width="2.5" fill="none" opacity="0.75">
+  <rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="8.8" fill="#C9972C" fill-opacity="0.2"/>
+</g>
+<!-- Folded fabrics -->
+<rect x="105" y="295" width="250" height="32" rx="6" fill="#C9972C"/>
+<rect x="115" y="327" width="235" height="32" rx="6" fill="#174974" stroke="#FFEFD7" stroke-width="2"/>
+<rect x="105" y="359" width="250" height="34" rx="6" fill="#7B5800"/>
+<!-- Export box -->
+<polygon points="445,215 605,165 735,225 575,280" fill="#E5B44B"/>
+<polygon points="445,215 575,280 575,420 445,355" fill="#C9972C"/>
+<polygon points="575,280 735,225 735,365 575,420" fill="#A9781D"/>
+<!-- Tape -->
+<polygon points="525,188 688,250 673,260 510,198" fill="#FFEFD7" opacity="0.85"/>
+<!-- Globe badge -->
+<circle cx="605" cy="125" r="56" fill="#FFFFFF" stroke="#0F2342" stroke-width="5"/>
+<ellipse cx="605" cy="125" rx="28" ry="56" fill="none" stroke="#0F2342" stroke-width="3"/>
+<line x1="550" y1="125" x2="660" y2="125" stroke="#0F2342" stroke-width="3"/>
+<line x1="560" y1="96" x2="650" y2="96" stroke="#0F2342" stroke-width="2.5"/>
+<line x1="560" y1="154" x2="650" y2="154" stroke="#0F2342" stroke-width="2.5"/>
+<!-- Label on box -->
+<rect x="592" y="295" width="110" height="52" rx="4" transform="skewY(-18)" fill="#FFFFFF" opacity="0.9"/>
+<text x="630" y="338" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#0F2342" transform="skewY(-18)">EKSPOR</text>
+
+</svg>

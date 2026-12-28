@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+
+<defs>
+  <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FFFBF3"/>
+    <stop offset="100%" stop-color="#FFEFD7"/>
+  </linearGradient>
+</defs>
+<rect width="640" height="420" fill="url(#pbg)"/>
+<circle cx="540" cy="70" r="100" fill="#FFFFFF" opacity="0.25"/>
+<circle cx="90" cy="350" r="80" fill="#0F2342" opacity="0.06"/>
+
+<path d="M225 105 L415 105 L405 345 L235 345 Z" fill="#C9972C"/>
+<path d="M225 105 L415 105 L412 132 L228 132 Z" fill="#0F2342"/>
+<rect x="245" y="158" width="150" height="135" rx="12" fill="#FFEFD7"/>
+<text x="320" y="202" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#0F2342">Kreasi</text>
+<circle cx="320" cy="248" r="22" fill="#92400E"/>
+<circle cx="313" cy="243" r="4" fill="#C9972C"/><circle cx="328" cy="250" r="4" fill="#C9972C"/>
+<text x="320" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2342">Renyah Pedas</text>
+
+<ellipse cx="320" cy="362" rx="170" ry="16" fill="#0F2342" opacity="0.12"/>
+
+</svg>

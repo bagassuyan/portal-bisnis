@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Sekolah Tinggi Bisnis Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8dd903c1b18ebc3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-tua': '#0F2342',
+        'on-biru-tua': '#FFFFFF',
+        'emas': '#C9972C',
+        'emas-muda': '#FFEFD7',
+        'on-emas-muda': '#412D00',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#000D25',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2342',
+        'light-on-primary-container': '#D7E3FF',
+        'light-secondary': '#7B5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEC658',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#000F1F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#174974',
+        'light-on-tertiary-container': '#E9F1FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#C5C6CF',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B4C7EE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Portal Publik -->
+    <header class="sticky top-0 z-30 bg-biru-tua text-on-biru-tua border-b border-emas">
+      <div class="max-w-[1248px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emas rounded-DEFAULT">
+          <div class="w-10 h-10 rounded-DEFAULT bg-emas text-light-primary flex items-center justify-center font-headline text-title-lg">S</div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-biru-tua leading-tight" data-design-text-token="title-md">Sekolah Tinggi Bisnis Nusantara</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Portal Akademik &amp; Inkubator Startup</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="#beranda" aria-current="page" class="font-label text-label-lg text-emas border-b-2 border-emas py-gutter-xs" data-design-text-token="label-lg">Beranda</a>
+          <a href="#berita" class="font-label text-label-lg text-on-biru-tua hover:text-emas transition-colors duration-state-change py-gutter-xs" data-design-text-token="label-lg">Berita</a>
+          <a href="#daftar-startup" class="font-label text-label-lg text-on-biru-tua hover:text-emas transition-colors duration-state-change py-gutter-xs" data-design-text-token="label-lg">Daftar Startup</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#login" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-DEFAULT bg-emas text-light-primary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Masuk Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-biru-tua text-on-biru-tua border-b border-emas">
+        <div class="max-w-[1248px] mx-auto px-gutter-lg py-section grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-emas-muda text-on-emas-muda font-label text-label-sm">
+              <span data-design-text-token="label-sm">Akreditasi Unggul • Penerimaan Mahasiswa 2026</span>
+            </span>
+            <h1 class="font-display text-display-lg text-on-biru-tua text-balance" data-design-text-token="display-lg">
+              Pendidikan Bisnis Modern &amp; Inkubator Startup Mahasiswa
+            </h1>
+            <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+              Program Sarjana &amp; Magister Manajemen STBN memadukan kurikulum bisnis praktis, bimbingan mentor industri, dan akses pendanaan awal untuk meluncurkan produk digital siap pasar.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#daftar-startup" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-DEFAULT bg-emas text-light-primary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Jelajahi Startup Binaan</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#berita" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-DEFAULT border border-light-on-primary-container text-on-biru-tua font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Baca Berita Kampus</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-5">
+            <div class="rounded-lg overflow-hidden border border-emas bg-light-primary-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfqnls3VjJRsVoOSNLTZEXvTGCYkoK2Yhgj6UQ9-NTgDc-mphFwsuMZOuM2wxKaeKmwOYaExh3xUi6JYmbHZNqJvj46odiTqm0bDhVyaOKBfh-rs47T1wSBZ9ku9OtUs9o5e02cz3wppn1-YRsY07d71hoqI1VVtFUm9PWuWIECF6ljwvxljzUoWrs7r35gcsfA3YF3kbDYbz-4fqijRbtR8kiMQQJ4zv2ZEV4xi7d0UL1g0HOOm7kaA" alt="Atrium Kampus Sekolah Tinggi Bisnis Nusantara dengan mahasiswa berdiskusi" class="w-full h-[360px] object-cover" data-stitch-original-src="40af8d0352613853===../../images/hero_kampus_stbn.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metrik Dampak Kampus -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1248px] mx-auto px-gutter-lg py-gutter-xl grid grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Startup Terinkubasi</span>
+            <p class="font-headline text-headline-lg text-biru-tua tabular-nums" data-design-text-token="headline-lg">48</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Aktif di 6 sektor industri</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Pendanaan Awal</span>
+            <p class="font-headline text-headline-lg text-biru-tua tabular-nums" data-design-text-token="headline-lg">Rp 6,4 M</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tersalurkan sejak 2024</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Mitra Industri</span>
+            <p class="font-headline text-headline-lg text-biru-tua tabular-nums" data-design-text-token="headline-lg">32</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Perusahaan nasional &amp; modal ventura</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Mahasiswa Aktif</span>
+            <p class="font-headline text-headline-lg text-biru-tua tabular-nums" data-design-text-token="headline-lg">1.840</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Program Sarjana &amp; Magister</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Berita Terkini -->
+      <section class="max-w-[1248px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-biru-tua" data-design-text-token="headline-lg">Berita &amp; Agenda Kampus</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kabar terbaru kegiatan akademik, seminar bisnis, dan capaian mahasiswa STBN.</p>
+          </div>
+          <a href="#berita" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-biru-tua hover:text-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Semua Berita</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <a href="#detail-berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-emas transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAbZoXbWMmiDeIcl6FgO32ShTZdFx2rgPJD_hRuu9uj6cdWlJLF98zbSLCpeXTiEKf6k13GWHaoxyCe6VXZstu0DpUqXfSZjLUiUHYpOI9F5NlekXI-GfZ3JYdwJppB5yrYACLIyPelZv8rb95IXFoDOBBbf0pAZ-FXGwwK9aYKAkoIB020t7GCdMJemyJ2vqhv21MX1OkcsM07IfUz8GXHK9IpXorLn2CFJ8MtLxq0mq2NBtg-z7dJ8k" alt="Seminar Demo Day Inkubator STBN" class="w-full h-48 object-cover" data-stitch-original-src="9d305ddebc5c45c7===../../images/berita_inkubator.jpg">
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-emas-muda text-on-emas-muda font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Inkubator</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">22 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-biru-tua group-hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="title-lg">STBN Gelar Demo Day Batch IV, 8 Startup Raih Minat Investasi</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Delapan tim startup mahasiswa mempresentasikan solusi fintech dan agroteknologi di hadapan 15 investor institusional.</p>
+              </div>
+              <span class="font-label text-label-md text-biru-tua inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Baca Selengkapnya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></span>
+            </div>
+          </a>
+
+          <a href="#detail-berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-emas transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfqnls3VjJRsVoOSNLTZEXvTGCYkoK2Yhgj6UQ9-NTgDc-mphFwsuMZOuM2wxKaeKmwOYaExh3xUi6JYmbHZNqJvj46odiTqm0bDhVyaOKBfh-rs47T1wSBZ9ku9OtUs9o5e02cz3wppn1-YRsY07d71hoqI1VVtFUm9PWuWIECF6ljwvxljzUoWrs7r35gcsfA3YF3kbDYbz-4fqijRbtR8kiMQQJ4zv2ZEV4xi7d0UL1g0HOOm7kaA" alt="Mahasiswa berkolaborasi di kampus" class="w-full h-48 object-cover" data-stitch-original-src="40af8d0352613853===../../images/hero_kampus_stbn.jpg">
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-emas-muda text-on-emas-muda font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Akademik</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">18 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-biru-tua group-hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="title-lg">Kurikulum Baru Ekonomi Digital &amp; Analitik Bisnis Resmi Diluncurkan</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Program studi S1 Manajemen memperbarui 40% mata kuliah dengan praktik pemodelan keuangan dan kecerdasan bisnis.</p>
+              </div>
+              <span class="font-label text-label-md text-biru-tua inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Baca Selengkapnya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></span>
+            </div>
+          </a>
+
+          <a href="#detail-berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-emas transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSxleJzS0eIPZKgJy8SGUScfbBLlj-CVTWTwHiCZ-jS-Mz7qjw_8WuOOwNLH1MHgSbQ1uNrjCUYLXjovOHVb8EFCGLtqskpgTDhDDhiGsh3l7fjpebrm4brpHvhRfU0oLAUNac5Lt5gZgLhrcUo6Jna7ELvN8cfzzxmb2zu5eUwB6bma5eFntb-fvJXEyG4H4olxJAKciOYso33YMfM-rpM1V7JQRpzcX5qVO0JCOUAqQPKUaGsdwP-5_45w" alt="Pameran UMKM dan Ekspor Kreatif" class="w-full h-48 object-cover" data-stitch-original-src="646132aaab2920de===../../images/startup_batikcraft.jpg">
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-emas-muda text-on-emas-muda font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kemitraan</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">11 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-lg text-biru-tua group-hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="title-lg">Kolaborasi Ekspor UMKM Kreatif Bersama Asosiasi Perdagangan</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Mahasiswa binaan inkubator mendampingi 25 perajin tekstil lokal menembus pasar Asia Tenggara.</p>
+              </div>
+              <span class="font-label text-label-md text-biru-tua inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">Baca Selengkapnya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Sorotan Startup Binaan -->
+      <section class="bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-[1248px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-biru-tua" data-design-text-token="headline-lg">Startup Binaan Unggulan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Inovasi produk karya mahasiswa dan alumni yang siap bermitra serta bertumbuh.</p>
+            </div>
+            <a href="#daftar-startup" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-biru-tua hover:text-light-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Direktori Lengkap</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden grid grid-cols-12">
+              <div class="col-span-5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvL7TJb2VKqw0yiLcLLmHpyq4JW6A57qDwwllOYF5_Rb-GtqE2-zGA_fFDqJikJ72_HB5VwMXPeNHwFPbKi3yZC3y39PbWkb43Ab4o-3winiTRH1PujgZvV_WxfqFzalFQncKx-gBOnr9j0mlB05D5EeEs9VOBjvr4TYzuWXM8abd_6Eea7uFZofTejR98BYFAf-LWj-DCx7eBqIZJlo7vT2GDk7vft9PgVKoIXGAYHgEvpL2uKMpwqQ" alt="Produk NusaPay Agritech" class="w-full h-full min-h-[220px] object-cover" data-stitch-original-src="b02cca97a3deef8c===../../images/startup_nusapay.jpg">
+              </div>
+              <div class="col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-10 h-10 shrink-0 rounded-DEFAULT bg-biru-tua text-emas border border-emas flex items-center justify-center font-headline text-title-md" aria-hidden="true">NP</div>
+                      <h3 class="font-title text-title-lg text-biru-tua" data-design-text-token="title-lg">NusaPay Agritech</h3>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pendanaan Awal</span>
+                  </span>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sistem kasir koperasi dan pembiayaan rantai pasok kopi berbasis data panen.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Fintech • Batch IV</span>
+                  <a href="#detail-startup" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-DEFAULT bg-biru-tua text-on-biru-tua font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Lihat Produk</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden grid grid-cols-12">
+              <div class="col-span-5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSxleJzS0eIPZKgJy8SGUScfbBLlj-CVTWTwHiCZ-jS-Mz7qjw_8WuOOwNLH1MHgSbQ1uNrjCUYLXjovOHVb8EFCGLtqskpgTDhDDhiGsh3l7fjpebrm4brpHvhRfU0oLAUNac5Lt5gZgLhrcUo6Jna7ELvN8cfzzxmb2zu5eUwB6bma5eFntb-fvJXEyG4H4olxJAKciOYso33YMfM-rpM1V7JQRpzcX5qVO0JCOUAqQPKUaGsdwP-5_45w" alt="Produk BatikCraft Digital" class="w-full h-full min-h-[220px] object-cover" data-stitch-original-src="646132aaab2920de===../../images/startup_batikcraft.jpg">
+              </div>
+              <div class="col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-10 h-10 shrink-0 rounded-DEFAULT bg-emas-muda text-on-emas-muda border border-emas flex items-center justify-center font-headline text-title-md" aria-hidden="true">BC</div>
+                      <h3 class="font-title text-title-lg text-biru-tua" data-design-text-token="title-lg">BatikCraft Digital</h3>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-emas-muda text-on-emas-muda font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Siap Ekspor</span>
+                  </span>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Platform B2B katalog wastra Nusantara dan manajemen inventori pengrajin.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Kreatif • Batch III</span>
+                  <a href="#detail-startup" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-DEFAULT bg-biru-tua text-on-biru-tua font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Lihat Produk</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Portal Publik -->
+    <footer class="bg-biru-tua text-on-biru-tua border-t border-emas">
+      <div class="max-w-[1248px] mx-auto px-gutter-lg py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-5 flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-lg text-emas" data-design-text-token="title-lg">Sekolah Tinggi Bisnis Nusantara</span>
+          <p class="font-body text-body-md text-light-on-primary-container max-w-prose" data-design-text-token="body-md">
+            Jl. Jenderal Sudirman Kav. 45, Jakarta Selatan 12930. Pusat pendidikan manajemen, kewirausahaan, dan inkubasi bisnis terkemuka.
+          </p>
+        </div>
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-emas" data-design-text-token="label-lg">Navigasi Portal</span>
+          <a href="#beranda" class="font-body text-body-md text-light-on-primary-container hover:text-emas" data-design-text-token="body-md">Beranda</a>
+          <a href="#berita" class="font-body text-body-md text-light-on-primary-container hover:text-emas" data-design-text-token="body-md">Berita Kampus</a>
+          <a href="#daftar-startup" class="font-body text-body-md text-light-on-primary-container hover:text-emas" data-design-text-token="body-md">Daftar Startup</a>
+        </div>
+        <div class="col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-emas" data-design-text-token="label-lg">Kontak Inkubator</span>
+          <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Email: inkubator@stbn.ac.id</p>
+          <p class="font-mono text-mono-md text-light-on-primary-container tabular-nums" data-design-text-token="mono-md">(021) 5790-4412</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
