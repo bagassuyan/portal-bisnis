@@ -1,0 +1,20 @@
+
+Warning: Module "openssl" is already loaded in Unknown on line 0
+fakerphp/faker             1.24.1  Faker is a PHP library that generates fake data for you.
+laravel/framework          13.49.0 The Laravel Framework.
+laravel/pail               1.3.0   Easily delve into your Laravel application's log files directly from the command line.
+laravel/pint               1.33.0  An opinionated code formatter for PHP.
+laravel/tinker             3.2.0   Powerful REPL for the Laravel framework.
+league/flysystem-aws-s3-v3 3.35.3  AWS S3 filesystem adapter for Flysystem.
+mockery/mockery            1.6.15  Mockery is a simple yet flexible PHP mock object framework
+nunomaduro/collision       8.10.0  Cli error handling for console/command-line PHP applications.
+phpunit/phpunit            12.5.51 The PHP Unit Testing framework.
+portal-bisnis@ C:\xampp\htdocs\portal-bisnis
+├── @tailwindcss/vite@4.3.5
+├── alpinejs@3.17.6
+├── axios@1.23.0
+├── concurrently@9.2.5
+├── laravel-vite-plugin@2.1.0
+├── tailwindcss@4.3.5
+└── vite@7.3.8
+
