@@ -3,9 +3,18 @@
     'startup' => null,
 ])
 
+@php
+    $imagePath = $product['image'] ?? null;
+    $imageUrl = $imagePath
+        ? (str_starts_with($imagePath, 'images/') && is_file(public_path($imagePath))
+            ? asset($imagePath)
+            : Illuminate\Support\Facades\Storage::url($imagePath))
+        : asset('images/favicon.svg');
+@endphp
+
 <article {{ $attributes->merge(['class' => 'h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-emas transition-colors duration-state-change group']) }}>
     <div class="overflow-hidden bg-light-surface-container shrink-0">
-        <img src="{{ asset($product['image']) }}"
+        <img src="{{ $imageUrl }}"
              alt="{{ $product['name'] }}"
              loading="lazy"
              class="w-full h-44 sm:h-48 object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter">
@@ -14,7 +23,9 @@
     <div class="p-gutter-md sm:p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
         <p class="font-mono text-body-sm text-light-on-surface-variant truncate" title="{{ $product['slug'] }}">{{ $product['slug'] }}</p>
 
-        <h3 class="font-title text-title-lg text-biru-tua">{{ $product['name'] }}</h3>
+        <h3 class="font-title text-title-lg text-biru-tua group-hover:text-light-secondary transition-colors duration-state-change">
+            <a href="{{ route('produk.show', $product['slug']) }}" class="focus-visible:outline-none focus-visible:underline">{{ $product['name'] }}</a>
+        </h3>
 
         <p class="font-headline text-headline-sm text-biru-tua tabular-nums">
             Rp {{ number_format($product['price'], 0, ',', '.') }}<span class="font-body text-body-sm text-light-on-surface-variant">{{ $product['unit'] ?? '' }}</span>

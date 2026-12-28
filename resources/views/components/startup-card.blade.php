@@ -2,6 +2,15 @@
     'startup',
 ])
 
+@php
+    $logoPath = $startup['logo'] ?? null;
+    $logoUrl = $logoPath
+        ? (str_starts_with($logoPath, 'images/') && is_file(public_path($logoPath))
+            ? asset($logoPath)
+            : Illuminate\Support\Facades\Storage::url($logoPath))
+        : asset('images/favicon.svg');
+@endphp
+
 <article {{ $attributes->merge(['class' => 'h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-emas transition-colors duration-state-change group']) }}>
     <div class="relative h-28 bg-biru-tua overflow-hidden shrink-0">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -16,7 +25,7 @@
 
     <div class="px-gutter-md sm:px-gutter-lg -mt-8 relative flex-1 flex flex-col">
         <div class="w-16 h-16 rounded-DEFAULT bg-white border border-emas p-2 shadow-sm mb-gutter-sm shrink-0">
-            <img src="{{ asset($startup['logo']) }}" alt="Logo {{ $startup['name'] }}" loading="lazy" class="w-full h-full object-contain">
+            <img src="{{ $logoUrl }}" alt="Logo {{ $startup['name'] }}" loading="lazy" class="w-full h-full object-contain">
         </div>
 
         <div class="flex flex-col gap-gutter-sm flex-1">

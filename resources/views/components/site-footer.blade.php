@@ -11,6 +11,7 @@
             <a href="{{ route('beranda') }}" class="font-body text-body-md text-light-on-primary-container hover:text-emas transition-colors duration-state-change py-gutter-xs sm:py-0">Beranda</a>
             <a href="{{ route('berita.index') }}" class="font-body text-body-md text-light-on-primary-container hover:text-emas transition-colors duration-state-change py-gutter-xs sm:py-0">Berita Kampus</a>
             <a href="{{ route('startup.index') }}" class="font-body text-body-md text-light-on-primary-container hover:text-emas transition-colors duration-state-change py-gutter-xs sm:py-0">Daftar Startup</a>
+            <a href="{{ route('produk.index') }}" class="font-body text-body-md text-light-on-primary-container hover:text-emas transition-colors duration-state-change py-gutter-xs sm:py-0">Katalog Produk</a>
         </div>
         <div class="sm:col-span-2 lg:col-span-4 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-lg text-emas">Kontak Inkubator</span>

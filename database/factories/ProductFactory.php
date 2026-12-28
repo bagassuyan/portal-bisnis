@@ -40,6 +40,21 @@ class ProductFactory extends Factory
             'price' => fake()->randomElement([32000, 68000, 95000, 175000, 299000, 450000, 850000, 1250000, 2400000]),
             'unit' => fake()->randomElement(['/pcs', '/paket', '/bulan', '/kemasan', '/unit']),
             'image' => 'images/produk-kasir.svg',
+            'is_published' => true,
         ];
+    }
+
+    public function published(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => true,
+        ]);
+    }
+
+    public function unpublished(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => false,
+        ]);
     }
 }

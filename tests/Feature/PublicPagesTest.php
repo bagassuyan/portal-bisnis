@@ -2,11 +2,16 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Support\Facades\DB;
+use Database\Seeders\ProductSeeder;
+use Database\Seeders\StartupSeeder;
+use Database\Seeders\StudyProgramSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     private array $dummy;
 
     protected function setUp(): void
@@ -16,8 +21,19 @@ class PublicPagesTest extends TestCase
         $this->dummy = config('dummy');
     }
 
+    private function seedStartupCatalog(): void
+    {
+        $this->seed([
+            StudyProgramSeeder::class,
+            StartupSeeder::class,
+            ProductSeeder::class,
+        ]);
+    }
+
     public function test_beranda_menampilkan_seluruh_modul_publik_dan_menu_mobile(): void
     {
+        $this->seedStartupCatalog();
+
         $response = $this->get('/');
 
         $response->assertOk();
@@ -120,6 +136,8 @@ class PublicPagesTest extends TestCase
 
     public function test_daftar_startup_revisi_dua_paginasi_dan_filter_tahap(): void
     {
+        $this->seedStartupCatalog();
+
         $response = $this->get('/startup');
 
         $response->assertOk();
@@ -166,6 +184,8 @@ class PublicPagesTest extends TestCase
 
     public function test_detail_startup_menampilkan_produknya_sendiri_dan_filter_unpublished(): void
     {
+        $this->seedStartupCatalog();
+
         $startup = $this->dummy['startups'][0];
 
         $response = $this->get('/startup/'.$startup['slug']);
@@ -220,25 +240,24 @@ class PublicPagesTest extends TestCase
         }
     }
 
-    public function test_halaman_publik_tidak_menjalankan_query_database(): void
+    public function test_halaman_publik_startup_dan_produk_membaca_database_dan_menyaring_unpublished(): void
     {
-        $queries = [];
-        DB::listen(function ($query) use (&$queries): void {
-            $queries[] = $query->sql;
-        });
+        $this->seedStartupCatalog();
 
-        $urls = [
-            '/',
-            '/berita',
-            '/berita/'.$this->dummy['posts'][0]['slug'],
-            '/startup',
-            '/startup/'.$this->dummy['startups'][0]['slug'],
-        ];
+        $this->get('/')->assertOk()
+            ->assertSee('NusaPay Agritech', false)
+            ->assertSee('Paket Kasir Koperasi NusaPay', false)
+            ->assertDontSee('Proyek Internal Terbatas', false);
 
-        foreach ($urls as $url) {
-            $this->get($url)->assertOk();
-        }
+        $this->get('/produk')->assertOk()
+            ->assertSee('Paket Kasir Koperasi NusaPay', false)
+            ->assertSee('Paket Kain Batik Tulis Premium', false);
 
-        $this->assertSame([], $queries, 'Halaman publik dengan data dummy tidak boleh mengakses database.');
+        $this->get('/produk/paket-kasir-koperasi-nusapay')->assertOk()
+            ->assertSee('Paket Kasir Koperasi NusaPay', false)
+            ->assertSee('NusaPay Agritech', false);
+
+        $this->get('/berita')->assertOk();
+        $this->get('/berita/'.$this->dummy['posts'][0]['slug'])->assertOk();
     }
 }

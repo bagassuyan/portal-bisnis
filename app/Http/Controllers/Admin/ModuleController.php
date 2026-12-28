@@ -6,9 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Facility;
 use App\Models\Post;
-use App\Models\Product;
 use App\Models\SiteSetting;
-use App\Models\Startup;
 use App\Models\StudyProgram;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -32,20 +30,6 @@ class ModuleController extends Controller
             'placeholder' => 'Cari judul atau ringkasan pengumuman...',
             'columns' => ['Judul', 'Kategori', 'Penulis', 'Diterbitkan'],
             'route' => 'admin.announcements.index',
-        ],
-        'startup' => [
-            'title' => 'Startup',
-            'description' => 'Direktori startup binaan inkubator mahasiswa.',
-            'placeholder' => 'Cari nama, pendiri, atau tahap startup...',
-            'columns' => ['Nama', 'Pendiri', 'Tahap', 'Status'],
-            'route' => 'admin.startups.index',
-        ],
-        'produk' => [
-            'title' => 'Produk',
-            'description' => 'Katalog produk yang dikembangkan oleh startup binaan.',
-            'placeholder' => 'Cari nama produk...',
-            'columns' => ['Nama', 'Startup', 'Harga'],
-            'route' => 'admin.products.index',
         ],
         'program-studi' => [
             'title' => 'Program Studi',
@@ -121,14 +105,6 @@ class ModuleController extends Controller
                 ->when($q !== '', fn (Builder $query) => $query->where(fn (Builder $sub) => $sub
                     ->where('title', 'like', "%{$q}%")
                     ->orWhere('summary', 'like', "%{$q}%"))),
-            'startup' => Startup::query()
-                ->when($q !== '', fn (Builder $query) => $query->where(fn (Builder $sub) => $sub
-                    ->where('name', 'like', "%{$q}%")
-                    ->orWhere('founder_name', 'like', "%{$q}%")
-                    ->orWhere('stage', 'like', "%{$q}%"))),
-            'produk' => Product::query()
-                ->with('startup')
-                ->when($q !== '', fn (Builder $query) => $query->where('name', 'like', "%{$q}%")),
             'program-studi' => StudyProgram::query()
                 ->when($q !== '', fn (Builder $query) => $query->where('name', 'like', "%{$q}%")),
             'fasilitas' => Facility::query()
@@ -150,7 +126,7 @@ class ModuleController extends Controller
     {
         return match ($module) {
             'berita', 'pengumuman' => (string) $item->title,
-            'startup', 'produk', 'program-studi', 'fasilitas' => (string) $item->name,
+            'program-studi', 'fasilitas' => (string) $item->name,
             'pengaturan' => (string) $item->key,
         };
     }
@@ -163,17 +139,6 @@ class ModuleController extends Controller
                 $item->category,
                 $item->author?->name ?? '—',
                 $item->published_at?->translatedFormat('d M Y') ?? '—',
-            ],
-            'startup' => [
-                $item->name,
-                $item->founder_name,
-                $item->stage,
-                $item->is_published ? 'Tayang' : 'Draf',
-            ],
-            'produk' => [
-                $item->name,
-                $item->startup?->name ?? '—',
-                'Rp '.number_format((int) $item->price, 0, ',', '.'),
             ],
             'program-studi' => [
                 $item->name,

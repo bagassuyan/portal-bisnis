@@ -227,11 +227,15 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                @foreach ($startups as $startup)
-                    <x-startup-card :startup="$startup" />
-                @endforeach
-            </div>
+            @if ($startups->count() > 0)
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                    @foreach ($startups as $startup)
+                        <x-startup-card :startup="$startup" />
+                    @endforeach
+                </div>
+            @else
+                <p class="font-body text-body-md text-light-on-surface-variant">Belum ada startup publik yang ditampilkan.</p>
+            @endif
         </div>
     </section>
 
@@ -242,16 +246,20 @@
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-biru-tua">Produk Unggulan Binaan</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">Aneka produk digital, layanan bisnis, dan produk kreatif siap pakai hasil karya startup STBN.</p>
             </div>
-            <a href="{{ route('startup.index') }}" class="self-start sm:self-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-biru-tua hover:text-light-secondary transition-colors duration-state-change py-gutter-xs">
-                <span>Lihat Semua Startup</span>
+            <a href="{{ route('produk.index') }}" class="self-start sm:self-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-biru-tua hover:text-light-secondary transition-colors duration-state-change py-gutter-xs">
+                <span>Lihat Semua Produk</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-            @foreach ($products as $product)
-                <x-product-card :product="$product" :startup="$product['startup']" />
-            @endforeach
-        </div>
+        @if ($products->count() > 0)
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+                @foreach ($products as $product)
+                    <x-product-card :product="$product" :startup="$product->startup" />
+                @endforeach
+            </div>
+        @else
+            <p class="font-body text-body-md text-light-on-surface-variant">Belum ada produk publik yang ditampilkan.</p>
+        @endif
     </section>
 </x-layouts.public>

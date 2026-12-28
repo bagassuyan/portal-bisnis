@@ -3,6 +3,7 @@
         ['label' => 'Beranda', 'url' => route('beranda'), 'active' => request()->routeIs('beranda')],
         ['label' => 'Berita', 'url' => route('berita.index'), 'active' => request()->routeIs('berita.*')],
         ['label' => 'Daftar Startup', 'url' => route('startup.index'), 'active' => request()->routeIs('startup.*')],
+        ['label' => 'Produk', 'url' => route('produk.index'), 'active' => request()->routeIs('produk.*')],
     ];
 @endphp
 

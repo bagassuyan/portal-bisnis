@@ -2,8 +2,14 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StartupController as AdminStartupController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\ProductController as PublicProductController;
+use App\Http\Controllers\StartupController as PublicStartupController;
+use App\Models\Product;
+use App\Models\Startup;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
@@ -22,24 +28,20 @@ Route::get('/', function () {
         ->sortByDesc('published_at')
         ->values();
 
-    $startups = collect($dummy['startups'])
-        ->where('is_published', true)
-        ->where('featured', true)
+    $startups = Startup::query()
+        ->published()
+        ->orderByDesc('featured')
+        ->orderBy('id')
         ->take(3)
-        ->values();
+        ->get();
 
-    $featuredProductIds = [1, 3, 7, 13];
-    $allStartups = collect($dummy['startups']);
-
-    $products = collect($dummy['products'])
-        ->whereIn('id', $featuredProductIds)
-        ->map(function (array $product) use ($allStartups) {
-            $product['startup'] = $allStartups->firstWhere('id', $product['startup_id']);
-
-            return $product;
-        })
-        ->sortBy(fn (array $product) => array_search($product['id'], [1, 3, 7, 13]))
-        ->values();
+    $products = Product::query()
+        ->published()
+        ->whereHas('startup', fn ($query) => $query->published())
+        ->with('startup')
+        ->orderBy('id')
+        ->take(4)
+        ->get();
 
     return view('pages.beranda', [
         'site' => $dummy['site'],
@@ -143,90 +145,11 @@ Route::get('/berita/{slug}', function (string $slug) {
     ]);
 })->name('berita.show');
 
-Route::get('/startup', function (Request $request) {
-    $stages = config('dummy.startup_stages');
+Route::get('/startup', [PublicStartupController::class, 'index'])->name('startup.index');
+Route::get('/startup/{slug}', [PublicStartupController::class, 'show'])->name('startup.show');
 
-    $validator = Validator::make($request->query(), [
-        'q' => ['nullable', 'string', 'max:100'],
-        'tahap' => ['nullable', 'string', Rule::in($stages)],
-        'page' => ['nullable', 'integer', 'min:1'],
-    ], [
-        'q.max' => 'Kata kunci pencarian maksimal 100 karakter.',
-        'tahap.in' => 'Tahap inkubasi yang dipilih tidak valid.',
-        'page.min' => 'Nomor halaman minimal 1.',
-    ]);
-
-    if ($validator->fails()) {
-        return redirect()->route('startup.index')
-            ->withErrors($validator)
-            ->withInput($request->except('page'));
-    }
-
-    $validated = $validator->validated();
-
-    $q = trim((string) ($validated['q'] ?? ''));
-    $tahap = $validated['tahap'] ?? null;
-
-    $published = collect(config('dummy.startups'))
-        ->where('is_published', true)
-        ->values();
-
-    $items = $published
-        ->when($tahap, fn ($items, $tahap) => $items->where('stage', $tahap))
-        ->when($q !== '', function ($items) use ($q) {
-            $keyword = mb_strtolower($q);
-            $allProducts = collect(config('dummy.products'));
-
-            return $items->filter(fn (array $startup) => str_contains(mb_strtolower($startup['name']), $keyword)
-                || str_contains(mb_strtolower($startup['description']), $keyword)
-                || str_contains(mb_strtolower($startup['founder_name']), $keyword)
-                || str_contains(mb_strtolower($startup['sector']), $keyword)
-                || $allProducts->where('startup_id', $startup['id'])->contains(fn (array $product) => str_contains(mb_strtolower($product['name']), $keyword)));
-        })
-        ->values();
-
-    $perPage = 6;
-    $page = (int) ($validated['page'] ?? 1);
-    $startups = new LengthAwarePaginator(
-        $items->forPage($page, $perPage)->values(),
-        $items->count(),
-        $perPage,
-        $page,
-        [
-            'path' => $request->url(),
-            'pageName' => 'page',
-            'query' => $request->except('page'),
-        ]
-    );
-
-    return view('pages.startup.index', [
-        'startups' => $startups,
-        'stages' => $stages,
-        'totalPublished' => $published->count(),
-    ]);
-})->name('startup.index');
-
-Route::get('/startup/{slug}', function (string $slug) {
-    $allStartups = collect(config('dummy.startups'))->where('is_published', true)->values();
-    $startup = $allStartups->firstWhere('slug', $slug);
-
-    abort_if(! $startup, 404);
-
-    $products = collect(config('dummy.products'))
-        ->where('startup_id', $startup['id'])
-        ->values();
-
-    $otherStartups = $allStartups
-        ->where('slug', '!=', $slug)
-        ->take(4)
-        ->values();
-
-    return view('pages.startup.show', [
-        'startup' => $startup,
-        'products' => $products,
-        'otherStartups' => $otherStartups,
-    ]);
-})->name('startup.show');
+Route::get('/produk', [PublicProductController::class, 'index'])->name('produk.index');
+Route::get('/produk/{slug}', [PublicProductController::class, 'show'])->name('produk.show');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
@@ -248,12 +171,12 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->name('admin.'
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/startup', [ModuleController::class, 'index'])
-        ->defaults('module', 'startup')
-        ->name('startups.index');
-    Route::get('/produk', [ModuleController::class, 'index'])
-        ->defaults('module', 'produk')
-        ->name('products.index');
+    Route::resource('startup', AdminStartupController::class)
+        ->parameters(['startup' => 'startup'])
+        ->names('startups');
+    Route::resource('produk', AdminProductController::class)
+        ->parameters(['produk' => 'product'])
+        ->names('products');
     Route::get('/program-studi', [ModuleController::class, 'index'])
         ->defaults('module', 'program-studi')
         ->name('study-programs.index');
