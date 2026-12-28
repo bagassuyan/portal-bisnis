@@ -1,0 +1,1 @@
+Pada pembuatan login dan role, prompt pertama dihentikan karena proses agen terlalu lama. Prompt kemudian diringkas, memakai throttle bawaan Laravel, dan diberi instruksi agar agen tidak membaca folder vendor serta langsung menulis berkas.
